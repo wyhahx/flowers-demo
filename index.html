@@ -3,278 +3,379 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>ФЛЁР — цветочная мастерская, Красноярск</title>
-<meta name="description" content="Букеты, композиции, оформление. Собираем под повод и настроение. Доставка по Красноярску.">
+<title>ФЛЁР — букеты в Красноярске, сборка и доставка</title>
+<meta name="description" content="Цветочная мастерская ФЛЁР в Красноярске. Букеты от 1 900 ₽, доставка по городу от 400 ₽. Присылаем фото букета перед отправкой.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#F7F2EA">
+<link rel="canonical" href="https://wyhahx.github.io/flowers-demo/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:site_name" content="ФЛЁР">
+<meta property="og:title" content="ФЛЁР — букеты в Красноярске">
+<meta property="og:description" content="Букеты от 1 900 ₽. Доставка по Красноярску от 400 ₽. Фото букета перед отправкой.">
+<meta property="og:image" content="img/hero.jpg">
+<meta property="og:url" content="https://wyhahx.github.io/flowers-demo/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#FBFAF7;
-  --ink:#2A2724;
-  --soft:#7C756D;
-  --rose:#C08A7E;
-  --sage:#8A9A83;
-  --line:rgba(42,39,36,.12);
-  --display:'Marcellus',Georgia,serif;
-  --text:'Jost',-apple-system,Segoe UI,sans-serif;
+  --bg:#F7F2EA; --bg2:#EFE6DA; --ink:#231E1B;
+  --muted:#7D6F66; --accent:#C9829B; --accent-d:#B06A84;
+  --line:#E0D3C4;
+  --display:'Unbounded',sans-serif;
+  --sans:'Inter',system-ui,sans-serif;
+  --gut:clamp(18px,4vw,64px);
+  --ease:cubic-bezier(.22,.61,.36,1);
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;background:var(--bg);color:var(--ink);
-  font-family:var(--text);font-weight:300;font-size:17px;line-height:1.75;
-  overflow-x:hidden;-webkit-font-smoothing:antialiased;
-}
-img{max-width:100%;display:block}
-a{color:inherit}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);
+  font-size:clamp(15.5px,1.05vw,17px);line-height:1.6;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--accent);color:#fff}
+a:focus-visible,button:focus-visible,.btn:focus-visible{outline:2px solid var(--accent-d);outline-offset:3px;border-radius:4px}
 
-.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(22px,6vw,80px)}
+/* NAV */
+.top{position:fixed;inset:0 0 auto 0;z-index:90;display:flex;align-items:center;
+  justify-content:space-between;gap:20px;padding:18px var(--gut);transition:.4s var(--ease)}
+.top.on{background:rgba(247,242,234,.94);backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--line);padding-top:12px;padding-bottom:12px}
+.mark{font-family:var(--display);font-size:17px;letter-spacing:.12em;font-weight:600}
+.nav{display:flex;gap:22px;list-style:none}
+.nav a{font-size:13px;letter-spacing:.04em;color:var(--muted);transition:.25s;padding:8px 0;
+  border-bottom:1px solid transparent}
+.nav a:hover{color:var(--ink);border-bottom-color:var(--accent)}
+.tel{font-family:var(--display);font-size:14px;font-weight:500;padding:10px 0;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:50px;padding:0 26px;border-radius:999px;font-size:14px;font-weight:500;
+  font-family:var(--sans);letter-spacing:.01em;transition:.3s var(--ease);border:1px solid transparent}
+.btn-fill{background:var(--accent);color:#fff;box-shadow:0 10px 26px -14px rgba(201,130,155,.8)}
+.btn-fill:hover{background:var(--accent-d);transform:translateY(-2px)}
+.btn-line{border-color:var(--ink);color:var(--ink)}
+.btn-line:hover{background:var(--ink);color:var(--bg)}
+.burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;
+  flex-direction:column;justify-content:center;align-items:center;gap:5px}
+.burger span{width:22px;height:1.5px;background:var(--ink);display:block}
 
-header{
-  display:flex;justify-content:space-between;align-items:center;
-  padding:34px 0;gap:18px;flex-wrap:wrap;
-}
-.logo{
-  font-family:var(--display);font-size:22px;letter-spacing:.42em;
-  text-transform:uppercase;text-decoration:none;
-}
-header a.tel{
-  text-decoration:none;font-size:14px;letter-spacing:.1em;
-  border-bottom:1px solid var(--line);padding-bottom:3px;
-}
-header a.tel:hover{border-color:var(--rose)}
+/* HERO */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;
+  overflow:hidden;padding-bottom:clamp(34px,6vh,70px)}
+.hero-img{position:absolute;inset:0;z-index:0}
+.hero-img img{width:100%;height:100%;object-fit:cover;object-position:center}
+.hero-img::after{content:'';position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(35,30,27,.55) 0%,rgba(35,30,27,.18) 34%,rgba(35,30,27,.78) 100%)}
+.hero-in{position:relative;z-index:2;width:100%;padding:0 var(--gut);color:#fff}
+.hero-lbl{font-size:11.5px;letter-spacing:.24em;text-transform:uppercase;
+  opacity:.84;margin-bottom:18px;display:flex;align-items:center;gap:12px}
+.hero-lbl::before{content:'';width:36px;height:1px;background:currentColor;opacity:.7}
+h1{font-family:var(--display);font-weight:500;font-size:clamp(31px,5.2vw,66px);
+  line-height:1.04;letter-spacing:-.03em;max-width:16ch;text-wrap:balance}
+.hero-lede{margin-top:20px;max-width:46ch;font-size:clamp(15px,1.25vw,18px);
+  line-height:1.55;opacity:.94;font-weight:300}
+.hero-acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.hero-acts .btn-line{border-color:rgba(255,255,255,.7);color:#fff}
+.hero-acts .btn-line:hover{background:#fff;color:var(--ink);border-color:#fff}
+.hero-facts{display:flex;flex-wrap:wrap;gap:clamp(20px,4vw,54px);
+  margin-top:clamp(30px,5vh,52px);padding-top:22px;border-top:1px solid rgba(255,255,255,.25)}
+.fact span{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;opacity:.72}
+.fact b{display:block;font-family:var(--display);font-weight:500;font-size:clamp(17px,1.7vw,22px);
+  margin-top:5px}
 
-/* ГЕРОЙ: воздух, крупная антиква, ботаника */
-.hero{
-  padding:clamp(50px,9vw,120px) 0 clamp(40px,7vw,90px);
-  position:relative;
-}
-.hero__grid{display:grid;gap:clamp(30px,5vw,60px);align-items:center}
-@media(min-width:900px){.hero__grid{grid-template-columns:1.15fr .85fr}}
-h1{
-  font-family:var(--display);font-weight:400;
-  font-size:clamp(2.7rem,7vw,5.6rem);
-  line-height:1.02;letter-spacing:.01em;
-  margin:0 0 30px;
-}
-h1 i{font-style:normal;color:var(--rose)}
-.hero p{
-  max-width:27em;color:var(--soft);margin:0 0 14px;font-size:17px;
-}
-.hero p.lead{color:var(--ink);font-size:18.5px}
-.hero__actions{margin-top:34px;display:flex;gap:22px;flex-wrap:wrap;align-items:center}
-.link{
-  text-decoration:none;font-size:13px;letter-spacing:.2em;text-transform:uppercase;
-  padding-bottom:6px;border-bottom:1px solid var(--ink);transition:.25s;
-}
-.link:hover{color:var(--rose);border-color:var(--rose)}
-.link--soft{border-color:var(--line);color:var(--soft)}
-.link--soft:hover{color:var(--ink);border-color:var(--ink)}
+/* SECTION */
+.sec{padding:clamp(60px,8vw,116px) var(--gut)}
+.head{margin-bottom:clamp(28px,4vw,46px)}
+.lbl{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--accent);
+  display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.lbl::before{content:'';width:30px;height:1px;background:var(--accent)}
+h2{font-family:var(--display);font-weight:500;font-size:clamp(23px,3.2vw,42px);
+  line-height:1.1;letter-spacing:-.02em}
+.head p{margin-top:14px;color:var(--muted);max-width:52ch;font-weight:300}
 
-.botanical{justify-self:center;width:min(100%,420px)}
-.botanical svg{width:100%;height:auto;overflow:visible}
-.botanical .stem{stroke:var(--sage);stroke-width:1.3;fill:none}
-.botanical .petal{stroke:var(--rose);stroke-width:1.2;fill:none}
-.botanical .leaf{stroke:var(--sage);stroke-width:1.1;fill:none;opacity:.75}
-.botanical circle{fill:var(--rose);opacity:.35}
-@media(prefers-reduced-motion:no-preference){
-  .botanical .draw{stroke-dasharray:420;stroke-dashoffset:420;animation:draw 2.6s ease forwards}
-  .botanical .draw.d2{animation-delay:.35s}
-  .botanical .draw.d3{animation-delay:.7s}
-}
-@keyframes draw{to{stroke-dashoffset:0}}
+/* ВИТРИНА */
+.bouq{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(12px,1.6vw,20px)}
+.card{position:relative;overflow:hidden;border-radius:16px;background:var(--bg2)}
+.card img{width:100%;aspect-ratio:1/1;object-fit:cover;transition:transform .8s var(--ease)}
+.card:hover img{transform:scale(1.045)}
+.card-cap{position:absolute;left:0;right:0;bottom:0;padding:38px 16px 14px;color:#fff;
+  background:linear-gradient(180deg,transparent,rgba(35,30,27,.82))}
+.card-cap b{display:block;font-family:var(--display);font-weight:500;font-size:15px;letter-spacing:-.01em}
+.card-cap span{display:block;font-size:12.5px;opacity:.85;margin-top:2px}
+.card.wide{grid-column:span 2}
+.card.wide img{aspect-ratio:2/1}
 
-/* ЛИНИЯ-РАЗДЕЛИТЕЛЬ */
-.rule{height:1px;background:var(--line);margin:clamp(46px,7vw,90px) 0}
+/* ЦЕНЫ */
+.price{background:var(--bg2)}
+.prows{margin-top:clamp(24px,3vw,38px);border-top:1px solid var(--line)}
+.prow{display:grid;grid-template-columns:1fr auto;gap:18px;align-items:baseline;
+  padding:clamp(18px,2.2vw,26px) 0;border-bottom:1px solid var(--line)}
+.prow em{font-style:normal;display:block;font-family:var(--display);font-weight:500;
+  font-size:clamp(16px,1.7vw,21px);letter-spacing:-.01em}
+.prow small{display:block;color:var(--muted);font-size:13.5px;margin-top:5px;font-weight:300}
+.prow b{font-family:var(--display);font-weight:600;font-size:clamp(17px,1.9vw,24px);
+  white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--accent)}
+.prow.hot{background:rgba(201,130,155,.09);padding-left:14px;padding-right:14px;border-radius:10px}
+.tag{display:inline-block;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--accent);border:1px solid var(--accent);border-radius:99px;padding:2px 9px;
+  margin-left:8px;vertical-align:middle;font-family:var(--sans);font-weight:500}
 
-/* УСЛУГИ: тонкий список */
-.services h2{
-  font-family:var(--display);font-weight:400;
-  font-size:clamp(1.7rem,3.4vw,2.5rem);margin:0 0 6px;
-}
-.services .sub{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--soft);margin:0 0 clamp(26px,4vw,46px)}
-.svc{border-top:1px solid var(--line)}
-.svc__row{
-  display:grid;grid-template-columns:1fr auto;gap:12px 28px;align-items:baseline;
-  padding:clamp(20px,3vw,28px) 0;border-bottom:1px solid var(--line);
-}
-.svc__row h3{font-family:var(--display);font-weight:400;font-size:clamp(1.15rem,2vw,1.4rem);margin:0 0 4px}
-.svc__row p{margin:0;color:var(--soft);font-size:15px}
-.svc__price{font-size:16px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.svc__price small{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);text-align:right;margin-top:2px}
+/* ШАГИ */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,26px);
+  margin-top:clamp(26px,3vw,38px)}
+.step{padding-top:20px;border-top:2px solid var(--accent)}
+.step b{display:block;font-family:var(--display);font-size:clamp(24px,2.6vw,34px);
+  font-weight:500;color:var(--accent);line-height:1}
+.step strong{display:block;margin-top:12px;font-size:16px;font-weight:600}
+.step span{display:block;margin-top:7px;color:var(--muted);font-size:14px;font-weight:300;line-height:1.5}
 
-/* ФОТО-ПАУЗА */
-.pause{margin:clamp(50px,8vw,100px) 0;display:grid;gap:clamp(18px,3vw,30px)}
-@media(min-width:820px){.pause{grid-template-columns:1fr 1fr;align-items:center}}
-.pause__img{background:#EFEAE2}
-.pause__img img{width:100%;height:clamp(300px,42vw,520px);object-fit:cover}
-.pause__text p{color:var(--soft);margin:0 0 16px;max-width:26em}
-.pause__text p:first-child{color:var(--ink);font-size:18px}
+/* ДОСТАВКА */
+.dlv{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,60px);align-items:center}
+.dlv-img{overflow:hidden;border-radius:16px}
+.dlv-img img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.dlv ul{list-style:none;margin-top:22px;display:grid;gap:14px}
+.dlv li{display:flex;gap:12px;font-size:15px;color:var(--ink);line-height:1.5}
+.dlv li::before{content:'';flex:0 0 7px;width:7px;height:7px;border-radius:50%;
+  background:var(--accent);margin-top:9px}
 
-/* О МАСТЕРСКОЙ */
-.about{
-  display:grid;gap:clamp(24px,4vw,60px);
-  padding:clamp(20px,4vw,50px) 0 clamp(50px,8vw,90px);
-}
-@media(min-width:880px){.about{grid-template-columns:1fr 2fr}}
-.about h2{font-family:var(--display);font-weight:400;font-size:clamp(1.8rem,3.6vw,2.7rem);margin:0;line-height:1.1}
-.about p{color:var(--soft);margin:0 0 16px;max-width:34em}
-.about p:first-of-type{color:var(--ink)}
+/* МАСТЕРСКАЯ */
+.master{background:var(--bg2)}
+.master-in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,60px);align-items:center}
+.master-img{overflow:hidden;border-radius:16px}
+.master-img img{width:100%;aspect-ratio:5/4;object-fit:cover}
+.master p{margin-top:16px;color:var(--muted);font-weight:300;max-width:44ch}
 
-/* КОНТАКТЫ */
-.contact{
-  border-top:1px solid var(--line);
-  padding:clamp(46px,7vw,90px) 0 clamp(50px,8vw,80px);
-  display:grid;gap:clamp(28px,5vw,60px);
-}
-@media(min-width:860px){.contact{grid-template-columns:1.1fr .9fr}}
-.contact h2{font-family:var(--display);font-weight:400;font-size:clamp(1.9rem,4vw,3rem);line-height:1.08;margin:0 0 20px}
-.contact p{color:var(--soft);max-width:25em;margin:0 0 26px}
-.facts{margin:0;border-top:1px solid var(--line)}
-.facts div{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:15px 0;border-bottom:1px solid var(--line);font-size:15px}
-.facts dt{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--soft);padding-top:3px}
-.facts dd{margin:0}
-.facts a{text-decoration:none;border-bottom:1px solid var(--line)}
-.facts a:hover{border-color:var(--rose)}
+/* ФИНАЛ */
+.final{position:relative;padding:clamp(70px,11vw,150px) var(--gut);overflow:hidden;text-align:center}
+.final-img{position:absolute;inset:0;z-index:0}
+.final-img img{width:100%;height:100%;object-fit:cover}
+.final-img::after{content:'';position:absolute;inset:0;background:rgba(35,30,27,.72)}
+.final-in{position:relative;z-index:2;color:#fff;max-width:640px;margin:0 auto}
+.final h2{color:#fff}
+.final p{margin-top:16px;opacity:.9;font-weight:300}
+.final-acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
+.final .btn-line{border-color:rgba(255,255,255,.7);color:#fff}
+.final .btn-line:hover{background:#fff;color:var(--ink);border-color:#fff}
 
-footer{
-  border-top:1px solid var(--line);padding:26px 0;
-  display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
-  font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--soft);
+/* FOOTER */
+.foot{padding:34px var(--gut);border-top:1px solid var(--line);display:flex;
+  justify-content:space-between;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.foot b{color:var(--ink);font-family:var(--display);font-weight:500;letter-spacing:.08em}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .75s var(--ease),transform .75s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.07s} .d2{transition-delay:.14s} .d3{transition-delay:.21s}
+
+@media(max-width:1000px){
+  .bouq{grid-template-columns:repeat(2,1fr)}
+  .card.wide{grid-column:span 2}
+  .dlv,.master-in{grid-template-columns:1fr}
+  .master-img{order:-1}
 }
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(max-width:760px){
+  .nav,.top .btn{display:none}
+  .burger{display:flex}
+  .hero{min-height:92svh;padding-top:100px}
+  h1{max-width:none}
+  .hero-acts .btn{flex:1 1 100%}
+  .steps{grid-template-columns:1fr}
+  .step{padding-top:14px}
+  .prow{grid-template-columns:1fr;gap:6px}
+  .prow b{font-size:17px}
+  .foot{flex-direction:column;gap:8px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+  *{transition:none!important;animation:none!important}
+}
 </style>
 </head>
 <body>
-<div class="wrap">
 
-  <header>
-    <a class="logo" href="#top">Флёр</a>
-    <a class="tel" href="tel:+79233170999">+7 923 317-09-99</a>
-  </header>
+<header class="top" id="top">
+  <a class="mark" href="#top">ФЛЁР</a>
+  <nav aria-label="Навигация">
+    <ul class="nav">
+      <li><a href="#bouq">Букеты</a></li>
+      <li><a href="#price">Цены</a></li>
+      <li><a href="#dlv">Доставка</a></li>
+      <li><a href="#about">О нас</a></li>
+    </ul>
+  </nav>
+  <a class="tel" href="tel:+79233170999">+7 923 317-09-99</a>
+  <a class="btn btn-fill" href="#bouq">Выбрать букет</a>
+  <button class="burger" id="burger" type="button" aria-label="Меню" aria-expanded="false"><span></span><span></span></button>
+</header>
 
-  <section class="hero" id="top">
-    <div class="hero__grid">
-      <div>
-        <h1>Цветы,<br>которые<br><i>говорят</i></h1>
-        <p class="lead">Не «букет из каталога», а композиция под повод и человека.</p>
-        <p>Собираем вручную из того, что привезли утром. Скажите, кому и зачем — остальное сделаем сами.</p>
-        <div class="hero__actions">
-          <a class="link" href="#contact">Заказать букет</a>
-          <a class="link link--soft" href="#services">Посмотреть цены</a>
-        </div>
-      </div>
+<main>
 
-      <div class="botanical" aria-hidden="true">
-        <svg viewBox="0 0 320 420" role="img" aria-label="Ботаническая иллюстрация">
-          <path class="stem draw" d="M160 400 C158 330 150 260 156 190 C160 140 168 100 164 60"/>
-          <path class="leaf draw d2" d="M157 330 C120 318 96 292 92 260 C124 262 148 284 157 316"/>
-          <path class="leaf draw d2" d="M160 290 C196 276 218 252 222 222 C192 226 168 246 160 276"/>
-          <path class="leaf draw d3" d="M158 240 C126 230 106 208 102 180 C130 182 150 200 158 226"/>
-          <path class="petal draw d2" d="M164 60 C150 34 158 12 180 4 C196 18 198 42 184 62 Z"/>
-          <path class="petal draw d3" d="M164 60 C140 52 128 34 134 14 C156 12 172 26 176 46"/>
-          <path class="petal draw d2" d="M164 60 C188 54 202 38 198 18 C176 14 160 28 156 48"/>
-          <path class="petal draw d3" d="M164 60 C166 32 182 16 204 20 C208 42 192 58 170 64"/>
-          <circle cx="170" cy="58" r="5"/>
-          <path class="stem draw d3" d="M160 400 C190 384 214 372 240 366" opacity=".55"/>
-        </svg>
-      </div>
+<section class="hero" id="top">
+  <div class="hero-img">
+    <img src="img/hero.jpg" alt="Сборный букет с пионами и розами в крафтовой упаковке" width="1600" height="1067" fetchpriority="high">
+  </div>
+  <div class="hero-in">
+    <div class="hero-lbl">Красноярск · мастерская</div>
+    <h1>Букет, который не стыдно подарить</h1>
+    <p class="hero-lede">Собираем вручную из того, что привезли утром. Присылаем фото букета перед отправкой — посмотрите, поправим, и тогда везём.</p>
+    <div class="hero-acts">
+      <a class="btn btn-fill" href="#bouq">Выбрать букет</a>
+      <a class="btn btn-line" href="#price">Цены и доставка</a>
     </div>
-  </section>
-
-  <div class="rule"></div>
-
-  <section class="services" id="services">
-    <h2>Что собираем</h2>
-    <p class="sub">Цены за работу флориста, цветы — по составу</p>
-    <div class="svc">
-      <div class="svc__row">
-        <div><h3>Букет-настроение</h3><p>Сезонные цветы, один акцентный сорт, крафт. От 15 стеблей.</p></div>
-        <p class="svc__price">1 900 ₽<small>3–5 дней</small></p>
-      </div>
-      <div class="svc__row">
-        <div><h3>Авторский букет</h3><p>Собираем под повод: свидание, рождение, признание. Обсуждаем состав.</p></div>
-        <p class="svc__price">3 400 ₽<small>при заказе за день</small></p>
-      </div>
-      <div class="svc__row">
-        <div><h3>Композиция в вазе</h3><p>Не букет, а готовый предмет: ваза, срез, устойчивая форма.</p></div>
-        <p class="svc__price">4 800 ₽<small>2 дня</small></p>
-      </div>
-      <div class="svc__row">
-        <div><h3>Оформление зала</h3><p>Свадьба, съёмка, витрина. Выезд и монтаж включены.</p></div>
-        <p class="svc__price">по смете<small>обсуждение за неделю</small></p>
-      </div>
-      <div class="svc__row">
-        <div><h3>Подписка на сезон</h3><p>Раз в неделю свежий букет домой или в офис. Без повторов.</p></div>
-        <p class="svc__price">5 200 ₽<small>за 4 недели</small></p>
-      </div>
+    <div class="hero-facts">
+      <div class="fact"><span>Букеты</span><b>от 1 900 ₽</b></div>
+      <div class="fact"><span>Доставка</span><b>от 400 ₽</b></div>
+      <div class="fact"><span>Сборка</span><b>в день заказа</b></div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section class="pause">
-    <div class="pause__img">
-      <svg viewBox="0 0 400 500" style="width:100%;height:clamp(300px,42vw,520px);display:block;background:#EFEAE2" role="img" aria-label="Ботаническая иллюстрация: ветка с бутонами">
-        <g fill="none" stroke="#8A9A83" stroke-width="1.4">
-          <path d="M200 480 C196 400 188 330 196 260 C202 200 214 150 206 90"/>
-          <path d="M196 340 C150 328 122 300 116 264 C152 268 180 292 194 322"/>
-          <path d="M200 296 C244 282 270 256 276 220 C242 226 214 248 202 280"/>
-          <path d="M197 244 C158 232 134 206 130 174 C162 178 186 198 196 228"/>
-          <path d="M198 380 C238 370 262 348 268 318 C238 322 214 340 202 364"/>
-        </g>
-        <g fill="none" stroke="#C08A7E" stroke-width="1.4">
-          <path d="M206 90 C186 62 196 34 222 24 C242 42 244 70 228 94 Z"/>
-          <path d="M206 92 C178 82 164 60 172 36 C198 32 216 50 220 74"/>
-          <path d="M208 94 C236 86 252 66 246 42 C220 38 202 54 198 78"/>
-          <path d="M206 90 C208 58 228 40 254 44 C258 70 240 88 214 96"/>
-        </g>
-        <circle cx="214" cy="88" r="6" fill="#C08A7E" opacity=".5"/>
-        <g fill="none" stroke="#C08A7E" stroke-width="1.2" opacity=".85">
-          <circle cx="272" cy="200" r="13"/>
-          <circle cx="290" cy="218" r="9"/>
-          <circle cx="132" cy="156" r="10"/>
-        </g>
-      </svg>
-    </div>
-    <div class="pause__text">
-      <p>Утро начинается с разбора поставки. То, что не годится в букет сегодня, мы не откладываем на завтра — уходит в сухоцвет или в композицию для витрины.</p>
-      <p>Поэтому в наличии всегда есть что-то неожиданное: не только розы, но и ветки, злаки, сезонные ягоды.</p>
-      <a class="link link--soft" href="#about" style="display:inline-block;margin-top:6px">Про мастерскую</a>
-    </div>
-  </section>
+<section class="sec" id="bouq">
+  <div class="head rv">
+    <div class="lbl">Букеты</div>
+    <h2>Что есть сегодня</h2>
+    <p>Каждый букет собирается руками под конкретный повод. Состав зависит от того, что привезли утром, поэтому фото — образец, а не точный набор.</p>
+  </div>
+  <div class="bouq">
+    <figure class="card rv"><img src="img/b1.jpg" alt="Нежный букет с пионами и эустомой" width="1100" height="1100" loading="lazy"><figcaption class="card-cap"><b>Нежность</b><span>пионы, эустома · на свидание</span></figcaption></figure>
+    <figure class="card rv d1"><img src="img/b2.jpg" alt="Яркий букет из роз и ранункулюсов" width="1100" height="1100" loading="lazy"><figcaption class="card-cap"><b>Радость</b><span>розы, ранункулюсы · на день рождения</span></figcaption></figure>
+    <figure class="card rv d2"><img src="img/b3.jpg" alt="Компактный букет из белого лизиантуса" width="1100" height="1100" loading="lazy"><figcaption class="card-cap"><b>Тихий</b><span>лизиантус, зелень · на подарок</span></figcaption></figure>
+    <figure class="card rv"><img src="img/b4.jpg" alt="Монобукет из розовых тюльпанов" width="1100" height="1100" loading="lazy"><figcaption class="card-cap"><b>Весна</b><span>тюльпаны · просто так</span></figcaption></figure>
+    <figure class="card wide rv d1"><img src="img/b8.jpg" alt="Большой сборный букет с розами и сухоцветами" width="1100" height="1100" loading="lazy"><figcaption class="card-cap"><b>Сборный</b><span>розы, пампус · на юбилей, на свадьбу</span></figcaption></figure>
+    <figure class="card rv d2"><img src="img/b7.jpg" alt="Небольшой букет из белых роз" width="1100" height="1100" loading="lazy"><figcaption class="card-cap"><b>Комплимент</b><span>белые розы · сказать «спасибо»</span></figcaption></figure>
+    <figure class="card rv"><img src="img/b6.jpg" alt="Букет у двери, доставка" width="1100" height="1100" loading="lazy"><figcaption class="card-cap"><b>Доставка</b><span>привезём по адресу · с карточкой</span></figcaption></figure>
+  </div>
+</section>
 
-  <section class="about" id="about">
-    <h2>Маленькая<br>мастерская</h2>
-    <div>
-      <p>Нас двое: флорист и человек, который отвечает на сообщения. Мы не работаем как «цветочный магазин у метро» и не держим холодильник, забитый одинаковыми розами.</p>
-      <p>Заказы принимаем на день вперёд, крупные — за неделю. Доставляем по Красноярску сами, потому что не доверяем букет курьеру, который не знает, как его держать.</p>
-      <p>Если нуженконкретный сорт — скажите заранее, привезём под заказ.</p>
-    </div>
-  </section>
+<section class="sec price" id="price">
+  <div class="head rv">
+    <div class="lbl">Цены</div>
+    <h2>Сколько стоит</h2>
+    <p>Цена известна до сборки. За количество стеблей не доплачиваете отдельно — сборка входит.</p>
+  </div>
+  <div class="prows">
+    <div class="prow rv"><div><em>Комплимент</em><small>5–7 стеблей, в крафте · сказать спасибо</small></div><b>900 ₽</b></div>
+    <div class="prow rv hot"><div><em>Букет-настроение <span class="tag">выбирают чаще</span></em><small>9–15 стеблей · свидание, день рождения</small></div><b>1 900 ₽</b></div>
+    <div class="prow rv"><div><em>Большой сборный</em><small>20+ стеблей, авторская сборка · юбилей, свадьба</small></div><b>от 3 500 ₽</b></div>
+    <div class="prow rv"><div><em>Монобукет</em><small>15 роз или тюльпанов одного цвета</small></div><b>2 400 ₽</b></div>
+  </div>
+</section>
 
-  <section class="contact" id="contact">
-    <div>
-      <h2>Расскажите,<br>что за повод</h2>
-      <p>Напишите или позвоните: спросим пару вопросов, предложим состав и цену. Без предоплаты на этом этапе.</p>
-      <a class="link" href="tel:+79233170999">Позвонить</a>
-      <a class="link link--soft" href="https://vk.com/" target="_blank" rel="noopener" style="margin-left:20px">Написать в ВК</a>
+<section class="sec" id="how">
+  <div class="head rv">
+    <div class="lbl">Как заказать</div>
+    <h2>Три шага</h2>
+  </div>
+  <div class="steps">
+    <div class="step rv"><b>1</b><strong>Напишите нам</strong><span>Скажите повод, бюджет и когда нужно — подскажем, что собрать.</span></div>
+    <div class="step rv d1"><b>2</b><strong>Пришлём фото</strong><span>Соберём и сфотографируем. Не понравится — поменяем.</span></div>
+    <div class="step rv d2"><b>3</b><strong>Привезём</strong><span>Своими руками, по адресу и ко времени. С открыткой.</span></div>
+  </div>
+</section>
+
+<section class="sec" id="dlv" style="padding-top:0">
+  <div class="dlv">
+    <div class="dlv-img rv">
+      <img src="img/b6.jpg" alt="Букет у двери с открыткой" width="1100" height="1100" loading="lazy">
     </div>
     <div>
-      <dl class="facts">
-        <div><dt>Адрес</dt><dd>Мира, 00<br>Красноярск</dd></div>
-        <div><dt>Телефон</dt><dd><a href="tel:+79233170999">+7 923 317-09-99</a></dd></div>
-        <div><dt>Часы</dt><dd>Ежедневно 9:00–20:00</dd></div>
-        <div><dt>Доставка</dt><dd>По городу — от 400 ₽</dd></div>
-      </dl>
+      <div class="lbl rv">Доставка</div>
+      <h2 class="rv d1">Привозим сами</h2>
+      <ul>
+        <li class="rv d1">По Красноярску — от 400 ₽, в зависимости от района</li>
+        <li class="rv d2">Сборка и доставка в день заказа, если написать до 16:00</li>
+        <li class="rv d2">Самовывоз из мастерской — бесплатно</li>
+        <li class="rv d3">Анонимно: без карточки от нас, если нужно</li>
+      </ul>
     </div>
-  </section>
+  </div>
+</section>
 
-  <footer>
-    <span>Флёр — цветочная мастерская</span>
-    <span>Красноярск</span>
-    <span>2026</span>
-  </footer>
+<section class="sec master" id="about">
+  <div class="master-in">
+    <div>
+      <div class="lbl rv">Мастерская</div>
+      <h2 class="rv d1">Нас двое</h2>
+      <p class="rv d2">Флорист и человек, который отвечает за сообщения. Собираем вручную, без склада и без «букета из каталога» — то, что привезли утром, то и вошло в букет.</p>
+      <p class="rv d2">Не доверяем букет курьеру, который не знает, как его держать. Поэтому везём сами.</p>
+    </div>
+    <div class="master-img rv d1">
+      <img src="img/b9.jpg" alt="Рабочий стол флориста: ножницы, ленты, стебли" width="1100" height="1100" loading="lazy">
+    </div>
+  </div>
+</section>
 
-</div>
+<section class="final">
+  <div class="final-img">
+    <img src="img/b5.jpg" alt="Фактура цветов и зелени" width="1100" height="1100" loading="lazy">
+  </div>
+  <div class="final-in">
+    <h2 class="rv">Напишите — соберём сегодня</h2>
+    <p class="rv d1">Скажите повод и бюджет, пришлём фото готового букета до отправки.</p>
+    <div class="final-acts rv d2">
+      <a class="btn btn-fill" href="https://t.me/IXOX0IX0X0">Написать в Telegram</a>
+      <a class="btn btn-line" href="https://vk.ru/id612269780">ВКонтакте</a>
+      <a class="btn btn-line" href="tel:+79233170999">Позвонить</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <b>ФЛЁР</b>
+  <span>цветочная мастерская · Красноярск</span>
+  <span>демо-макет · студия VLP</span>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var items = [].slice.call(document.querySelectorAll('.rv'));
+  function reveal(){
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    for(var i = items.length - 1; i >= 0; i--){
+      var r = items[i].getBoundingClientRect();
+      if(r.top < vh * 0.92 && r.bottom > 0){
+        items[i].classList.add('in');
+        items.splice(i,1);
+      }
+    }
+  }
+  var nav = document.getElementById('top');
+  function onScroll(){
+    if(nav) nav.classList.toggle('on', window.scrollY > 40);
+    reveal();
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', onScroll);
+  onScroll();
+  setTimeout(reveal, 100);
+
+  var burger = document.getElementById('burger');
+  var menu = document.querySelector('.nav');
+  if(burger && menu){
+    burger.addEventListener('click', function(){
+      var open = burger.getAttribute('aria-expanded') === 'true';
+      burger.setAttribute('aria-expanded', open ? 'false' : 'true');
+      if(open){
+        menu.removeAttribute('style');
+      } else {
+        menu.style.cssText = 'display:flex;position:fixed;inset:70px 0 auto 0;' +
+          'flex-direction:column;gap:4px;background:var(--bg);' +
+          'padding:16px var(--gut) 22px;border-bottom:1px solid var(--line);z-index:85';
+      }
+    });
+    menu.addEventListener('click', function(e){
+      if(e.target.tagName === 'A'){
+        menu.removeAttribute('style');
+        burger.setAttribute('aria-expanded','false');
+      }
+    });
+  }
+})();
+</script>
 </body>
 </html>
