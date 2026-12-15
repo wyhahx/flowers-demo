@@ -221,6 +221,11 @@ h2{font-family:var(--display);font-weight:500;font-size:clamp(23px,3.2vw,42px);
   .lu-hint{display:none;}
 }
 </style>
+
+<style id="uq-flowers-css">
+.uq-petals{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+.uq-petal{position:absolute;left:0;top:0;border-radius:64% 36% 62% 38%;opacity:.5;will-change:transform}
+</style>
 </head>
 <body>
 
@@ -512,6 +517,43 @@ h2{font-family:var(--display);font-weight:500;font-size:clamp(23px,3.2vw,42px);
   window.addEventListener('scroll', function(){ window.requestAnimationFrame(onProg); }, { passive: true });
   window.addEventListener('resize', onProg);
   onProg();
+})();
+</script>
+
+<script id="uq-flowers-js">
+(function(){
+  var box = document.createElement('div');
+  box.className = 'uq-petals';
+  box.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(box);
+  var cols = ['#C9829B', '#E4A9BC', '#D98D9F', '#F0C7D3'];
+  var petals = [];
+  for (var i = 0; i < 12; i++){
+    var p = document.createElement('i');
+    p.className = 'uq-petal';
+    var s = 8 + (i % 5) * 2.4;
+    p.style.width = s + 'px';
+    p.style.height = (s * 1.35).toFixed(1) + 'px';
+    p.style.background = cols[i % cols.length];
+    box.appendChild(p);
+    petals.push(p);
+  }
+  var lastT = performance.now();
+  function frame(t){
+    lastT = t;
+    var y0 = window.pageYOffset || 0;
+    var vh = window.innerHeight || 700;
+    var vw = window.innerWidth || 1000;
+    for (var i = 0; i < petals.length; i++){
+      var seed = i * 97.3;
+      var x = ((seed * 13.7 + Math.sin(t / 2600 + i) * 30) % (vw + 60) + (vw + 60)) % (vw + 60) - 30;
+      var y = ((seed * 7.3 + y0 * 0.18 + t / 34) % (vh + 80) + (vh + 80)) % (vh + 80) - 40;
+      var rot = (t / 40 + i * 40) % 360;
+      petals[i].style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) rotate(' + rot.toFixed(0) + 'deg)';
+    }
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
 })();
 </script>
 </body>
